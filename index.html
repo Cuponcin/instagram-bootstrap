@@ -3,73 +3,167 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Proyecto Bootstrap</title>
-
-    <!-- Bootstrap CSS -->
+    <title>Instagram Feed - Pure Bootstrap</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; }
+        .grid-img { width: 100%; height: 300px; object-fit: cover; }
+        /* Saco el fondo azul de los botones para que se vea como Instagram */
+        .nav-pills .nav-link.active { background-color: transparent !important; color: #0d6efd !important; }
+        .nav-pills .nav-link { color: #6c757d; }
+        /* Estilo para los iconos */
+        .interaction-icons i { font-size: 1.5rem; cursor: pointer; transition: 0.2s; }
+        .interaction-icons i:hover { color: #dc3545; } /* Efecto hover rojo sutil */
+    </style>
 </head>
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <nav class="navbar navbar-light bg-light border-bottom sticky-top">
         <div class="container">
-            <a class="navbar-brand" href="#">ComIT</a>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" href="#">Inicio</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Servicios</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="#">Contacto</a>
-                    </li>
-                </ul>
+            <div class="navbar-brand d-flex align-items-center">
+                <i class="bi bi-instagram me-2 fs-4"></i>
+                <span class="fw-bold">Instagram</span>
+            </div>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#createPostModal">Create a new post</button>
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-gear-fill"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#">Profile</a></li>
+                        <li><a class="dropdown-item" href="#">Settings</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#">Log out</a></li>
+                    </ul>
+                </div>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header class="hero d-flex align-items-center text-center text-white">
-        <div class="container">
-            <h1 class="display-4">Bienvenido a Mi Proyecto</h1>
-            <p class="lead">Plantilla base con HTML, CSS y Bootstrap</p>
-            <a href="#" class="btn btn-primary btn-lg">Comenzar</a>
-        </div>
-    </header>
+    <div class="container-fluid bg-white py-2 border-bottom shadow-sm">
+        <ul class="nav nav-pills justify-content-center" id="pills-tab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link fs-5" id="pills-grid-tab" data-bs-toggle="pill" data-bs-target="#pills-grid" type="button">
+                    <i class="bi bi-grid-3x3"></i>
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link active fs-5" id="pills-list-tab" data-bs-toggle="pill" data-bs-target="#pills-list" type="button">
+                    <i class="bi bi-square-fill"></i>
+                </button>
+            </li>
+        </ul>
+    </div>
 
-    <!-- Sección principal -->
-    <section class="py-5">
-        <div class="container">
-            <div class="row text-center">
-                <div class="col-md-4">
-                    <h3>Columna 1</h3>
-                    <p>Contenido de ejemplo usando el grid de Bootstrap.</p>
-                </div>
-                <div class="col-md-4">
-                    <h3>Columna 2</h3>
-                    <p>Layout responsive automático con clases col-md-4.</p>
-                </div>
-                <div class="col-md-4">
-                    <h3>Columna 3</h3>
-                    <p>En móviles se apilan automáticamente.</p>
+    <div class="tab-content" id="pills-tabContent">
+        
+        <div class="tab-pane fade" id="pills-grid" role="tabpanel">
+            <div class="container py-4">
+                <div class="row g-3">
+                    <div class="col-4"><img src="https://ichef.bbci.co.uk/news/976/cpsprodpb/8e8e/live/d99443c0-0a40-11ec-bef9-bdacb8ced4ac.jpg" class="grid-img"></div>
+                    <div class="col-4"><img src="https://images5.alphacoders.com/929/thumb-1920-929995.jpg" class="grid-img"></div>
+                    <div class="col-4"><img src="https://wallpapers.com/images/hd/psg-footballer-neymar-4k-fjacexcbg012r9to.jpg" class="grid-img"></div>
+                    <div class="col-4"><img src="https://i.ytimg.com/vi/Gxh17V9Dg7Y/maxresdefault.jpg" class="grid-img"></div>
+                    <div class="col-4"><img src="https://wallpapercave.com/wp/wp15124003.webp" class="grid-img"></div>
+                    <div class="col-4"><img src="https://images.wallpapersden.com/image/download/neymar-football-player-barcelona_Z2dlZmiUmZqaraWkpJRmbmdlrWZlbWU.jpg" class="grid-img"></div>
+                    <div class="col-4"><img src="https://static.foxnews.com/foxnews.com/content/uploads/2022/12/lionel-messi1.jpg" class="grid-img"></div>
+                    <div class="col-4"><img src="https://th.bing.com/th/id/R.052d69bbe2a58cf7899d6855ab5c6282?rik=5hNAMHp3IMBp9g&riu=http%3a%2f%2fimages.performgroup.com%2fdi%2flibrary%2fGOAL%2fef%2f94%2flionel-messi_u5wvbzye3uht1fsql8vco4ooz.jpg&ehk=fh6pxKGJNcO9NDvRp%2b3bMq%2fGk7RApq80EmYYffgnJok%3d&risl=&pid=ImgRaw&r=0" class="grid-img"></div>
+                    <div class="col-4"><img src="https://th.bing.com/th/id/R.b0d5c6dfeebdff0f91397a20f6a174e9?rik=htF9AdxoG7pU4w&riu=http%3a%2f%2fwww.neymarjr.net%2fwp-content%2fuploads%2f2015%2f10%2flionel-messi-fc-barcelona-2015-2016.jpg&ehk=nWfdL56L1yE1C3Dv5KvOCUyxgt%2fTYQX1vlcc1U4RQl4%3d&risl=&pid=ImgRaw&r=0" class="grid-img"></div>
                 </div>
             </div>
         </div>
-    </section>
 
+        <div class="tab-pane fade show active" id="pills-list" role="tabpanel">
+            <div class="container py-4">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-md-8 col-lg-6">
+                        
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="m-0 fs-6 fw-bold">El principe que no quiso ser rey</h5>
+                                <small class="text-muted">02/15</small>
+                            </div>
+                            <img src="https://img.redbull.com/images/q_auto,f_auto/redbullcom/2013/12/12/1331624330379_2/neymar-del-barcelona-besa-la-pelota-despu%C3%A9s-de-anotar-tres-goles-frente-al-celtic-en-la-liga-de-campeones..jpg" class="card-img-top">
+                            <div class="card-body">
+                                <div class="interaction-icons d-flex justify-content-between mb-2">
+                                    <div>
+                                        <i class="bi bi-heart me-3"></i>
+                                        <i class="bi bi-chat me-3"></i>
+                                        <i class="bi bi-send"></i>
+                                    </div>
+                                    <i class="bi bi-bookmark"></i>
+                                </div>
+                                <p class="mb-1"><b>204 Likes</b></p>
+                                <p class="card-text">Gran jugador que no quiso ser quien tenia que ser.</p>
+                            </div>
+                        </div>
 
-    <!-- Bootstrap JS -->
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="m-0 fs-6 fw-bold">The GOAT</h5>
+                                <small class="text-muted">12/18</small>
+                            </div>
+                            <img src="https://static.foxnews.com/foxnews.com/content/uploads/2022/12/lionel-messi1.jpg" class="card-img-top">
+                            <div class="card-body">
+                                <div class="interaction-icons d-flex justify-content-between mb-2">
+                                    <div>
+                                        <i class="bi bi-heart me-3"></i>
+                                        <i class="bi bi-chat me-3"></i>
+                                        <i class="bi bi-send"></i>
+                                    </div>
+                                    <i class="bi bi-bookmark"></i>
+                                </div>
+                                <p class="mb-1"><b>10.5M Likes</b></p>
+                                <p class="card-text">Simplemente el mejor de la historia. #Messi #WorldCup</p>
+                            </div>
+                        </div>
+
+                        <div class="card mb-4 shadow-sm">
+                            <div class="card-header bg-white d-flex justify-content-between align-items-center">
+                                <h5 class="m-0 fs-6 fw-bold">Neymar Jr en París</h5>
+                                <small class="text-muted">05/20</small>
+                            </div>
+                            <img src="https://wallpapers.com/images/hd/psg-footballer-neymar-4k-fjacexcbg012r9to.jpg" class="card-img-top">
+                            <div class="card-body">
+                                <div class="interaction-icons d-flex justify-content-between mb-2">
+                                    <div>
+                                        <i class="bi bi-heart me-3"></i>
+                                        <i class="bi bi-chat me-3"></i>
+                                        <i class="bi bi-send"></i>
+                                    </div>
+                                    <i class="bi bi-bookmark"></i>
+                                </div>
+                                <p class="mb-1"><b>850,234 Likes</b></p>
+                                <p class="card-text">Magia en el Parque de los Principes. </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="createPostModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <textarea class="form-control border-0 mb-2" rows="3" placeholder="Añade una descripción..."></textarea>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-light border btn-sm"><i class="bi bi-camera-fill"></i></button>
+                        <button class="btn btn-light border btn-sm"><i class="bi bi-geo-alt-fill"></i></button>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 pt-0">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success btn-sm px-3">Publish</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 </html>
